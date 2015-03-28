@@ -6,20 +6,12 @@ The URL must be absolute (as in, http://example.com/mypage/). Recommended: `site
 
 ```php
 /**
- * Set the URL to redirect to on login using $_SERVER['PATH_INFO'].
+ * Set the URL to redirect to on login.
  *
  * @return string URL to redirect to on login. Must be absolute.
  **/
 function my_forcelogin_redirect() {
-  $url  = isset( $_SERVER['HTTPS'] ) && 'on' === $_SERVER['HTTPS'] ? 'https' : 'http';
-  $url .= '://' . $_SERVER['SERVER_NAME'];
-  $url .= in_array( $_SERVER['SERVER_PORT'], array('80', '443') ) ? '' : ':' . $_SERVER['SERVER_PORT'];
-  $url .= $_SERVER['PATH_INFO'];
-
-  if( empty($_SERVER['PATH_INFO']) )
-    return site_url();
-  else
-    return $url;
+  return site_url( '/mypage/' );
 }
 add_filter('v_forcelogin_redirect', 'my_forcelogin_redirect', 10, 1);
 ```
