@@ -26,11 +26,10 @@ You can specify an array of URLs to whitelist by adding the following filter to 
  *
  * @return array An array of URLs. Must be absolute.
  **/
-function my_forcelogin_whitelist() {
-  return array(
-    site_url( '/mypage/' ),
-    site_url( '/2015/03/post-title/' )
-  );
+function my_forcelogin_whitelist( $whitelist ) {
+  $whitelist[] = site_url( '/mypage/' );
+  $whitelist[] = site_url( '/2015/03/post-title/' );
+  return $whitelist;
 }
 add_filter('v_forcelogin_whitelist', 'my_forcelogin_whitelist', 10, 1);
 ```
