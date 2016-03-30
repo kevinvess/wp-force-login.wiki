@@ -44,8 +44,7 @@ Some URLs have unique query strings appended to the end of it, which is composed
 
 For example: `http://example.com/mypage/?parameter=value`
 
-Checkout the following page for examples of the different methods for whitelisting dynamic URLs:  
-https://github.com/kevinvess/wp-force-login/wiki/Whitelist-Dynamic-URLs
+Checkout the [[Whitelist Dynamic URLs]] page for examples of the different methods.
 
 ***
 
