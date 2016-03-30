@@ -16,6 +16,8 @@ function my_forcelogin_redirect() {
 add_filter('v_forcelogin_redirect', 'my_forcelogin_redirect', 10, 1);
 ```
 
+***
+
 **2. How can I add exceptions for certain pages or posts?**
 
 You can specify an array of URLs to whitelist by adding the following filter to your functions.php file. Each URL must be absolute (as in, `http://example.com/mypage/`). Recommended: [site_url( '/mypage/' )](https://codex.wordpress.org/Function_Reference/site_url).
@@ -34,6 +36,8 @@ function my_forcelogin_whitelist( $whitelist ) {
 add_filter('v_forcelogin_whitelist', 'my_forcelogin_whitelist', 10, 1);
 ```
 
+***
+
 **3. How can I add exceptions for dynamic URLs?**
 
 Some URLs have unique query strings appended to the end of it, which is composed of a series of parameter-value pairs.
@@ -42,6 +46,8 @@ For example: `http://example.com/mypage/?parameter=value`
 
 Checkout the following page for examples of the different methods for whitelisting dynamic URLs:  
 https://github.com/kevinvess/wp-force-login/wiki/Whitelist-Dynamic-URLs
+
+***
 
 **4. How do I get the WordPress mobile app to work?**
 
