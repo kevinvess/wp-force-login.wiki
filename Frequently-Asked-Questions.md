@@ -64,3 +64,19 @@ function my_forcelogin_whitelist( $whitelist ) {
 }
 add_filter('v_forcelogin_whitelist', 'my_forcelogin_whitelist', 10, 1);
 ```
+
+***
+
+**5. How do I hide the "← Back to {sitename}" link on the login screen?**
+
+The WordPress login screen includes a "← Back to {sitename}" link below the login form; which may not actually take you back to the site while Force Login is activated. You can hide this link by adding the following action to your functions.php file.
+
+**Requires:** 2.5 or higher
+
+```php
+// Hide the 'Back to {sitename}' link on the login screen.
+function my_forcelogin_hide_backtoblog() {
+  echo '<style type="text/css">#backtoblog{display:none;}</style>';
+}
+add_action('login_enqueue_scripts', 'my_forcelogin_hide_backtoblog');
+```
