@@ -71,11 +71,14 @@ add_filter('v_forcelogin_whitelist', 'my_forcelogin_whitelist', 10, 1);
  * @return array An array of URLs. Must be absolute.
  **/
 function my_forcelogin_whitelist( $whitelist ) {
+  // Get visited URL without query string
+  $url_path = preg_replace('/\?.*/', '', $_SERVER['REQUEST_URI']);
+
   // whitelist any page URL within the specified directory
-  if( in_array('page-directory', explode('/', $_SERVER['REQUEST_URI'])) ) {
+  if( in_array('page-directory', explode('/', $url_path)) ) {
     $whitelist[] = site_url($_SERVER['REQUEST_URI']);
   }
-  if( in_array('wp-admin', explode('/', $_SERVER['REQUEST_URI'])) ) {
+  if( in_array('wp-admin', explode('/', $url_path)) ) {
     $whitelist[] = site_url($_SERVER['REQUEST_URI']);
   }
   return $whitelist;
