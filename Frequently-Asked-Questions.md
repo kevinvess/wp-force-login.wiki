@@ -29,8 +29,15 @@ You can specify an array of URLs to whitelist by adding the following filter to 
  * @return array An array of URLs. Must be absolute.
  **/
 function my_forcelogin_whitelist( $whitelist ) {
+  // list of single page URLs
   $whitelist[] = site_url( '/mypage/' );
   $whitelist[] = site_url( '/2015/03/post-title/' );
+
+  // if current page matches conditional tag, add to whitelist
+  if ( is_home() || is_single() ) {
+    $whitelist[] = site_url($_SERVER['REQUEST_URI']);
+  }
+
   return $whitelist;
 }
 add_filter('v_forcelogin_whitelist', 'my_forcelogin_whitelist', 10, 1);
