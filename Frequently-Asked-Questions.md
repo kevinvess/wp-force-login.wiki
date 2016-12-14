@@ -9,7 +9,7 @@ The URL must be absolute (as in, `http://example.com/mypage/`). Recommended: [si
  * Set the URL to redirect to on login.
  *
  * @return string URL to redirect to on login. Must be absolute.
- **/
+ */
 function my_forcelogin_redirect() {
   return site_url( '/mypage/' );
 }
@@ -20,14 +20,35 @@ add_filter('v_forcelogin_redirect', 'my_forcelogin_redirect', 10, 1);
 
 **2. How can I add exceptions for certain pages or posts?**
 
-You can specify an array of URLs to whitelist by adding the following filter to your functions.php file. Each URL must be absolute (as in, `http://example.com/mypage/`). Recommended: [site_url( '/mypage/' )](https://codex.wordpress.org/Function_Reference/site_url).
+You can bypass Force Login based on any condition or specify an array of URLs to whitelist by adding either of the following filters to your functions.php file. You may also use the WordPress [Conditional Tags](http://codex.wordpress.org/Conditional_Tags).
+
+**Bypass Force Login**
+
+```php
+/**
+ * Bypass Force Login to allow for exceptions.
+ *
+ * @return bool Whether to disable Force Login. Default false.
+ */
+function my_forcelogin_bypass( $bypass ) {
+  if ( is_single() ) {
+    $bypass = true;
+  }
+  return $bypass;
+}
+add_filter('v_forcelogin_bypass', 'my_forcelogin_bypass', 10, 1);
+```
+
+**Whitelist URLs**
+
+Each URL must be absolute (as in, <http://example.com/mypage/>). Recommended: [site_url( '/mypage/' )](https://codex.wordpress.org/Function_Reference/site_url).
 
 ```php
 /**
  * Filter Force Login to allow exceptions for specific URLs.
  *
  * @return array An array of URLs. Must be absolute.
- **/
+ */
 function my_forcelogin_whitelist( $whitelist ) {
   // list of single page URLs
   $whitelist[] = site_url( '/mypage/' );
@@ -51,20 +72,20 @@ Some URLs have unique query strings appended to the end of it, which is composed
 
 For example: `http://example.com/mypage/?parameter=value`
 
-Checkout the [[Whitelist Dynamic URLs]] page for examples of the different methods.
+Check out the [[Whitelist Dynamic URLs]] page for examples of the different methods.
 
 ***
 
 **4. How do I get the WordPress mobile app to work?**
 
-By default, the plugin blocks access to all page URLs; you will need to whitelist the XML-RPC page to allow the WordPress app to access your site for remote publishing.
+By default, the plugin blocks access to all page URLs; you may need to whitelist the XML-RPC page to allow the WordPress app to access your site for remote publishing.
 
 ```php
 /**
  * Filter Force Login to allow exceptions for specific URLs.
  *
  * @return array An array of URLs. Must be absolute.
- **/
+ */
 function my_forcelogin_whitelist( $whitelist ) {
   $whitelist[] = site_url( '/xmlrpc.php' );
   return $whitelist;
