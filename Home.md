@@ -7,8 +7,9 @@ Make your website private until it's ready to share publicly, or keep it private
 * WordPress Multisite compatible.
 * Login redirects visitors back to the url they tried to visit.
 * Extensive Developer API (hooks & filters).
-* Customizable. Set a specific URL to always redirect to on login
+* Customizable. Set a specific URL to always redirect to on login.
 * Filter exceptions for certain pages or posts.
+* Translation Ready & WPML certified.
 
 **Frequently Asked Questions**  
 Having trouble with something? Try reviewing the [[FAQs page|Frequently Asked Questions]] for your answer.
