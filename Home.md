@@ -1,4 +1,4 @@
-##Force Login Wiki##
+## Force Login Wiki ##
 Easily hide your WordPress site from public viewing by requiring visitors to log in first. As simple as flipping a switch.
 
 Make your website private until it's ready to share publicly, or keep it private for members only.
