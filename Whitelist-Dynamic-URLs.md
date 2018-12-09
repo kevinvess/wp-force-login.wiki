@@ -4,88 +4,98 @@ Below are examples of the different methods for whitelisting dynamic URLs:
 
 ```php
 /**
- * Filter Force Login to allow exceptions for specific URLs.
+ * Bypass Force Login to allow for exceptions.
  *
- * @param array $whitelist An array of URLs. Must be absolute.
- * @return array
+ * @param bool $bypass Whether to disable Force Login. Default false.
+ * @return bool
  */
-function my_forcelogin_whitelist( $whitelist ) {
-  // Get visited URL without query string
-  $url_path = preg_replace('/\?.*/', '', $_SERVER['REQUEST_URI']);
+function my_forcelogin_bypass( $bypass ) {
+    // Get visited URL without query string
+    $url_path = preg_replace('/\?.*/', '', $_SERVER['REQUEST_URI']);
 
-  // Whitelist URLs
-  if ( '/page-name/' === $url_path ) {
-    $whitelist[] = home_url( $_SERVER['REQUEST_URI'] );
-  }
-  if ( '/page-name.php' === $url_path ) {
-    $whitelist[] = home_url( $_SERVER['REQUEST_URI'] );
-  }
-  return $whitelist;
+    // Allow URL
+    if ( '/page-name/' === $url_path ) {
+        $bypass = true;
+    }
+
+    // Allow filename URL
+    if ( '/page-name.php' === $url_path ) {
+        $bypass = true;
+    }
+
+    return $bypass;
 }
-add_filter( 'v_forcelogin_whitelist', 'my_forcelogin_whitelist' );
+add_filter( 'v_forcelogin_bypass', 'my_forcelogin_bypass' );
 ```
 
 ### Method 2 - Page URL with Query String
 
 ```php
 /**
- * Filter Force Login to allow exceptions for specific URLs.
+ * Bypass Force Login to allow for exceptions.
  *
- * @param array $whitelist An array of URLs. Must be absolute.
- * @return array
+ * @param bool $bypass Whether to disable Force Login. Default false.
+ * @param string $url The visited absolute URL.
+ * @return bool
  */
-function my_forcelogin_whitelist( $whitelist ) {
-  $whitelist[] = home_url( '/page-name/?' . $_SERVER['QUERY_STRING'] );
-  $whitelist[] = home_url( '/page-name.php?' . $_SERVER['QUERY_STRING'] );
-  return $whitelist;
+function my_forcelogin_bypass( $bypass, $url ) {
+    $whitelist = array(
+        home_url( '/page-name/?' . $_SERVER['QUERY_STRING'] ),
+        home_url( '/page-name.php?' . $_SERVER['QUERY_STRING'] ),
+    );
+
+    if ( ! $bypass ) {
+        $bypass = in_array( $url, $whitelist );
+    }
+    return $bypass;
 }
-add_filter( 'v_forcelogin_whitelist', 'my_forcelogin_whitelist' );
+add_filter( 'v_forcelogin_bypass', 'my_forcelogin_bypass', 10, 2 );
 ```
 
 ### Method 3 - Page URL based on Query String Parameter(s) and/or Value(s)
 
 ```php
 /**
- * Filter Force Login to allow exceptions for specific URLs.
+ * Bypass Force Login to allow for exceptions.
  *
- * @param array $whitelist An array of URLs. Must be absolute.
- * @return array
+ * @param bool $bypass Whether to disable Force Login. Default false.
+ * @return bool
  */
-function my_forcelogin_whitelist( $whitelist ) {
-  // whitelist URL if query string 'parameter' exists
-  if ( isset( $_GET['parameter'] ) ) {
-    $whitelist[] = home_url( $_SERVER['REQUEST_URI'] );
-  }
-  // whitelist URL where 'value' is equal to query string 'parameter'
-  if ( $_GET['parameter'] == 'value' ) {
-    $whitelist[] = home_url( $_SERVER['REQUEST_URI'] );
-  }
-  return $whitelist;
+function my_forcelogin_bypass( $bypass ) {
+    // Allow URL if query string 'parameter' exists
+    if ( isset( $_GET['parameter'] ) ) {
+        $bypass = true;
+    }
+
+    // Allow URL where 'value' is equal to query string 'parameter'
+    if ( $_GET['parameter'] == 'value' ) {
+        $bypass = true;
+    }
+
+    return $bypass;
 }
-add_filter( 'v_forcelogin_whitelist', 'my_forcelogin_whitelist' );
+add_filter( 'v_forcelogin_whitelist', 'my_forcelogin_bypass' );
 ```
 
 ### Method 4 - Page URL within a Specified Directory
 
 ```php
 /**
- * Filter Force Login to allow exceptions for specific URLs.
+ * Bypass Force Login to allow for exceptions.
  *
- * @param array $whitelist An array of URLs. Must be absolute.
- * @return array
+ * @param bool $bypass Whether to disable Force Login. Default false.
+ * @return bool
  */
-function my_forcelogin_whitelist( $whitelist ) {
-  // Get visited URL without query string
-  $url_path = preg_replace('/\?.*/', '', $_SERVER['REQUEST_URI']);
+function my_forcelogin_bypass( $bypass ) {
+    // Get visited URL without query string
+    $url_path = preg_replace('/\?.*/', '', $_SERVER['REQUEST_URI']);
 
-  // whitelist any page URL within the specified directory
-  if ( in_array( 'page-directory', explode('/', $url_path) ) ) {
-    $whitelist[] = home_url( $_SERVER['REQUEST_URI'] );
-  }
-  if ( in_array( 'wp-admin', explode('/', $url_path) ) ) {
-    $whitelist[] = home_url( $_SERVER['REQUEST_URI'] );
-  }
-  return $whitelist;
+    // Allow any page URL within the specified directory
+    if ( in_array( 'page-directory', explode( '/', $url_path ) ) ) {
+        $bypass = true;
+    }
+
+    return $bypass;
 }
-add_filter( 'v_forcelogin_whitelist', 'my_forcelogin_whitelist' );
+add_filter( 'v_forcelogin_whitelist', 'my_forcelogin_bypass' );
 ```
