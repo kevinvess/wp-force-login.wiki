@@ -74,7 +74,7 @@ function my_forcelogin_bypass( $bypass ) {
 
     return $bypass;
 }
-add_filter( 'v_forcelogin_whitelist', 'my_forcelogin_bypass' );
+add_filter( 'v_forcelogin_bypass', 'my_forcelogin_bypass' );
 ```
 
 ### Method 4 - Page URL within a Specified Directory
@@ -97,5 +97,5 @@ function my_forcelogin_bypass( $bypass ) {
 
     return $bypass;
 }
-add_filter( 'v_forcelogin_whitelist', 'my_forcelogin_bypass' );
+add_filter( 'v_forcelogin_bypass', 'my_forcelogin_bypass' );
 ```
