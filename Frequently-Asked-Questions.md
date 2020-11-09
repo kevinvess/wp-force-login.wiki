@@ -1,10 +1,10 @@
-**1. How can I specify a redirect URL on login?**
+### 1. How can I specify a redirect URL on login?
 
 By default, the plugin sends visitors back to the URL they tried to access. However, you can redirect users to a specific URL by adding the built-in WordPress filter [login_redirect](https://developer.wordpress.org/reference/hooks/login_redirect/) to your functions.php file.
 
 ***
 
-**2. How can I add exceptions for certain pages or posts?**
+### 2. How can I add exceptions for certain pages or posts?
 
 You can bypass Force Login based on any condition or specify an array of URLs to allow by adding the following filter to your functions.php file.
 
@@ -40,7 +40,7 @@ add_filter( 'v_forcelogin_bypass', 'my_forcelogin_bypass', 10, 2 );
 
 ***
 
-**3. How can I add exceptions for dynamic URLs?**
+### 3. How can I add exceptions for dynamic URLs?
 
 Some URLs have unique query strings appended to the end of it, which is composed of a series of parameter-value pairs.
 
@@ -50,7 +50,7 @@ Check out the [[Bypass Dynamic URLs]] page for examples of the different methods
 
 ***
 
-**4. How do I hide the "← Back to {sitename}" link on the login screen?**
+### 4. How do I hide the "← Back to {sitename}" link on the login screen?
 
 The WordPress login screen includes a "← Back to {sitename}" link below the login form; which may not actually take you back to the site while Force Login is activated. You can hide this link by adding the following action to your functions.php file.
 
