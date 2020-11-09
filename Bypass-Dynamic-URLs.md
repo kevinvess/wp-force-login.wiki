@@ -1,4 +1,4 @@
-Below are examples of the different methods for whitelisting dynamic URLs:
+Below are examples of the different methods for allowing dynamic URLs to be publicly accessible:
 
 ### Method 1 - Page URL Regardless of Query String
 
@@ -35,17 +35,16 @@ add_filter( 'v_forcelogin_bypass', 'my_forcelogin_bypass' );
  * Bypass Force Login to allow for exceptions.
  *
  * @param bool $bypass Whether to disable Force Login. Default false.
- * @param string $url The visited absolute URL.
+ * @param string $visited_url The visited absolute URL.
  * @return bool
  */
-function my_forcelogin_bypass( $bypass, $url ) {
-    $whitelist = array(
+function my_forcelogin_bypass( $bypass, $visited_url ) {
+    $allowed = array(
         home_url( '/page-name/?' . $_SERVER['QUERY_STRING'] ),
         home_url( '/page-name.php?' . $_SERVER['QUERY_STRING'] ),
     );
-
     if ( ! $bypass ) {
-        $bypass = in_array( $url, $whitelist );
+        $bypass = in_array( $visited_url, $allowed );
     }
     return $bypass;
 }
