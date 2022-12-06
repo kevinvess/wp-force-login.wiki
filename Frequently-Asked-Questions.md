@@ -1,8 +1,8 @@
 ## Table of Contents
 
-1. [How can I specify a redirect URL on login?](https://github.com/kevinvess/wp-force-login/wiki/Frequently-Asked-Questions/_edit#1-how-can-i-specify-a-redirect-url-on-login)
-2. [How can I add exceptions for certain pages or posts?](https://github.com/kevinvess/wp-force-login/wiki/Frequently-Asked-Questions/_edit#2-how-can-i-add-exceptions-for-certain-pages-or-posts)
-3. [How do I hide the "← Back to {sitename}" link on the login screen?](https://github.com/kevinvess/wp-force-login/wiki/Frequently-Asked-Questions/_edit#3-how-do-i-hide-the--back-to-sitename-link-on-the-login-screen)
+1. [How can I specify a redirect URL on login?](#1-how-can-i-specify-a-redirect-url-on-login)
+2. [How can I add exceptions for certain pages or posts?](#2-how-can-i-add-exceptions-for-certain-pages-or-posts)
+3. [How do I hide the "← Back to {sitename}" link on the login screen?](#3-how-do-i-hide-the--back-to-sitename-link-on-the-login-screen)
 
 &nbsp;
 
